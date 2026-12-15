@@ -332,7 +332,7 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft);display:flex;
     ['LosOS','Vlastný systém na štartovacom USB kľúči, naštartuje v BIOS aj UEFI.'],
     ['The Bridge',''],
     ['Agátka',''],
-    ['Nájomka',''],
+    ['Nájomka','Bezplatná appka pre prenajímateľov: platby, odovzdávací protokol, vyúčtovanie energií a ponuka voľných nehnuteľností v mobile.','https://najomka.sk'],
     ['Revízor Elza','']
   ];
   document.getElementById('svc').innerHTML = svc.map(s=>`<div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ic[s[0]]}</svg><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('');
@@ -342,7 +342,7 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft);display:flex;
   document.getElementById('mnt').innerHTML = mnt.map(p=>`<div><h3>${p[0]}</h3><small>${p[1]}</small><strong>${p[2]}</strong><small>${p[3]}</small><ul>${p[4].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
   document.getElementById('oth').innerHTML = rows(oth);
   document.getElementById('add').innerHTML = rows(add);
-  document.getElementById('wrk').innerHTML = wrk.map(w=>`<figure><div class="shot"><b><i></i><i></i><i></i></b><div></div></div><figcaption><h3>${w[0]}</h3>${w[1]?`<small>${w[1]}</small>`:''}</figcaption></figure>`).join('');
+  document.getElementById('wrk').innerHTML = wrk.map(w=>`<figure><div class="shot"><b><i></i><i></i><i></i></b><div></div></div><figcaption><h3>${w[0]}</h3>${w[1]?`<small>${w[1]}</small>`:''}${w[2]?` <a href="${w[2]}" target="_blank" rel="noopener">${w[2].replace('https://','')} ↗</a>`:''}</figcaption></figure>`).join('');
 
 
   document.getElementById('f').addEventListener('submit', e => {
