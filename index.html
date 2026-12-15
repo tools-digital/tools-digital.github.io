@@ -95,7 +95,7 @@ nav .in{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-
 .work figure{margin:0}
 .shot{aspect-ratio:16/9;border-radius:12px;border:1px solid var(--line);overflow:hidden;background:var(--card)}
 .shot img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
-.shot.l{display:grid;place-items:center;background:#fff;padding:12% 14%}.shot.l img{width:100%;height:100%;object-fit:contain}
+.shot.l{position:relative;background:#fff}.shot.l img{position:absolute;top:14%;left:14%;width:72%;height:72%;object-fit:contain}
 .shot.t{display:grid;place-items:center;background:linear-gradient(135deg,#0f1f3d,#1a7fa6 70%,#19c9c0);color:#fff;font:600 clamp(26px,3vw,36px) var(--hf),sans-serif;letter-spacing:.02em;text-align:center;padding:16px}
 .work figcaption{padding-top:10px}
 .work figcaption small{color:var(--soft);font-size:14px}
