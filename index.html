@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tools Digital</title>
-<meta name="claude:search" content="Jednostránkový návrh webu Tools Digital, s víziou, misiou, cieľmi, službami, produktmi, cenníkom, realizovanými prácami, referenciami a kontaktom. V realizáciách sú projekty ASET, LosOS, The Bridge, Aghata, Nájomka, LogLens, KONO, MORPHEUS a YoFiN. Farby a logo vychádzajú zo značky: tmavomodrá, petrolejová a tyrkysová. Ilustrovaný úvod s notebookom a nástrojmi, obsah je zatiaľ zástupný.">
+<meta name="description" content="Tools Digital: tvorba webov, správa počítačov, serverov a sietí, automatizácia a vlastné aplikácie pre firmy, obce a jednotlivcov. Férové ceny, rýchle dodanie.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
@@ -339,7 +339,10 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft);display:flex;
 
   document.getElementById('f').addEventListener('submit', e => {
     e.preventDefault();
-    document.getElementById('msg').textContent = 'Toto je návrh, formulár zatiaľ nič neodosiela. Na ostrom webe ho napojíme na e-mail.';
+    const v = id => document.getElementById(id).value.trim();
+    const body = v('f-text') + '\n\n' + v('f-name') + '\n' + v('f-mail');
+    location.href = 'mailto:info.toolsdigital@gmail.com?subject=' + encodeURIComponent('Dopyt z webu: ' + v('f-name')) + '&body=' + encodeURIComponent(body);
+    document.getElementById('msg').textContent = 'Otvorili sme váš e-mailový program s pripravenou správou. Stačí ju odoslať.';
   });
 }
 </script>
