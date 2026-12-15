@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tools Digital</title>
+<meta name="claude:search" content="Jednostránkový návrh webu Tools Digital, tímu človeka a AI, s víziou, misiou, cieľmi, tímom, službami, produktmi, cenníkom, realizovanými prácami, referenciami a kontaktom. V realizáciách sú projekty ASET, LosOS, The Bridge, Agátka, Nájomka a Revízor Elza. Farby a logo vychádzajú zo značky: tmavomodrá, petrolejová a tyrkysová. Ilustrovaný úvod s notebookom a nástrojmi, obsah je zatiaľ zástupný.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Farby z loga Tools Digital */
+:root{--navy:#0f1f3d;--teal:#1a7fa6;--cyan:#19c9c0;--bg:light-dark(#ffffff,#0a1529);--hero:#0f1f3d;--ink:light-dark(#0f1f3d,#e8f0f8);--soft:light-dark(#4a5a72,#a7b6c9);--band:light-dark(#eef6f9,#102240);--acc:var(--cyan);--sup:light-dark(#1a7fa6,#4fb3d9);--card:light-dark(#ffffff,#132a4d);--line:light-dark(#cfe0e8,#24406a);--hf:"Poppins";--hw:600;--bf:"Inter"}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--bf),system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--hf),Georgia,sans-serif;font-weight:var(--hw);line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:20px}
+p{margin:0 0 1em;max-width:65ch}
+a{color:inherit}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.ph{display:inline-block;font-size:13px;color:var(--soft);border:1px dashed var(--line);border-radius:6px;padding:2px 8px;margin-bottom:14px}
+
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+
+/* navigácia */
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--hf),sans-serif;font-size:20px;text-decoration:none;flex:none}
+.logo svg{width:36px;height:36px;flex:none}
+.logo b{font-weight:600;letter-spacing:.01em}.logo b span{color:var(--sup)}
+.links{display:flex;gap:4px;overflow-x:auto;margin-left:auto}
+.links a{flex:none;text-decoration:none;padding:10px 10px;font-size:15px;color:var(--soft);border-radius:8px}
+.links a:hover{color:var(--ink);background:var(--band)}
+
+/* úvod */
+.hero{background:var(--navy);color:#fff;--ink:#fff;--soft:#b9c8dc;--line:#2b4572;--band:#16305a;--card:#1b3766}
+.hero .ph{color:#b9c8dc;border-color:#3d5f94}
+.hero .btn{border-color:#fff;color:#fff}.hero .btn.p{color:var(--navy)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p{font-size:18px;color:var(--soft)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid var(--ink)}
+.btn.p{background:var(--cyan);border-color:var(--cyan);color:var(--navy)}
+.hero svg{width:100%;height:auto;display:block}
+@media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr)}.hero svg{order:-1;max-height:300px}}
+
+/* vízia, misia, ciele */
+.vmc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.vmc div{border-top:3px solid var(--ink);padding-top:18px}
+.vmc div:first-child{border-color:var(--acc)}
+.vmc ul{margin:0;padding-left:20px}
+@media(max-width:760px){.vmc{grid-template-columns:minmax(0,1fr)}}
+
+/* služby */
+.alt{background:var(--band)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+.card svg{width:40px;height:40px;margin-bottom:12px;color:var(--sup)}
+.card p{color:var(--soft);margin:0}
+
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;margin-top:28px}
+.av{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:var(--hw) 28px var(--hf),sans-serif;background:var(--sup);color:#fff;margin-bottom:14px}
+.av.ai{background:var(--cyan);color:var(--navy)}
+.team .card p{color:var(--ink)}
+/* produkty */
+.prod{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;margin-top:28px}
+.prod article{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.prod .top{height:120px;background:var(--sup);position:relative}
+.prod article:nth-child(2) .top{background:var(--cyan)}
+.prod .top::after{content:"";position:absolute;inset:24px 24px 0;background:var(--card);border-radius:10px 10px 0 0;opacity:.9}
+.prod .b{padding:22px}
+
+/* cenník */
+.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:28px}
+.price div{border:1px solid var(--line);border-radius:14px;padding:24px;background:var(--card);display:flex;flex-direction:column}
+#prc div:nth-child(2),#mnt div:nth-child(2){border:2px solid var(--cyan)}
+.price strong{font:600 30px/1.1 var(--hf),sans-serif;margin:8px 0 2px}
+.price small{color:var(--soft);font-size:14px;margin-bottom:14px}
+.price ul{margin:0;padding-left:20px;color:var(--soft)}
+.sub{margin-top:36px}
+.muted{color:var(--soft)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(20px,4vw,48px)}
+.rows>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.rows b{font-weight:600}.rows span{grid-row:2;color:var(--soft);font-size:15px}
+.rows strong{grid-row:1/3;grid-column:2;align-self:center;font:600 22px var(--hf),sans-serif;color:var(--sup)}
+/* realizácie */
+.work{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px;margin-top:28px}
+.work figure{margin:0}
+.shot{aspect-ratio:16/10;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:10px;display:grid;grid-template-rows:10px 1fr;gap:8px}
+.shot b{display:flex;gap:4px}.shot b i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.shot div{border-radius:6px;background:linear-gradient(var(--band) 0 0) 0 0/100% 34% no-repeat,linear-gradient(var(--line) 0 0) 10% 52%/50% 8% no-repeat,linear-gradient(var(--line) 0 0) 10% 68%/35% 6% no-repeat,linear-gradient(var(--acc) 0 0) 10% 88%/22% 10% no-repeat}
+.work figcaption{padding-top:10px}
+.work figcaption small{color:var(--soft);font-size:14px}
+
+/* referencie */
+.refs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:28px}
+.refs blockquote{margin:0;border:2px dashed var(--line);border-radius:14px;padding:24px;color:var(--soft)}
+.refs blockquote b{display:block;color:var(--ink);margin-top:12px}
+
+/* kontakt */
+.kon{background:var(--navy);color:#fff}
+.kon input,.kon textarea{background:#fff;color:#0f1f3d}
+.kon .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.kon p,.kon dd{color:inherit;opacity:.85}
+.kon dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px;margin:24px 0 0}
+.kon dt{font-weight:600}.kon dd{margin:0}
+form{display:grid;gap:12px}
+label{font-size:14px;font-weight:600}
+input,textarea{width:100%;font:16px/1.4 var(--bf),sans-serif;padding:12px;border-radius:10px;border:1px solid transparent;background:var(--bg);color:var(--ink)}
+textarea{min-height:120px;resize:vertical}
+form button{min-height:48px;border:0;border-radius:10px;background:var(--cyan);color:var(--navy);font:600 16px var(--bf),sans-serif;cursor:pointer}
+#msg{min-height:1.4em;font-size:15px}
+@media(max-width:760px){.kon .in{grid-template-columns:minmax(0,1fr)}}
+footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="in">
+    <a class="logo" href="#uvod" aria-label="Tools Digital"><svg viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-45 32 32)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M8 27H36A13 13 0 0 1 59.3 25.5L52 27V37L59.3 38.5A13 13 0 0 1 36 37H8A5 5 0 0 1 8 27Z" stroke="var(--ink)" stroke-width="3"/><path d="M12 32H30" stroke="var(--cyan)" stroke-width="2.5"/><circle cx="12" cy="32" r="2.6" fill="var(--cyan)"/><circle cx="30" cy="32" r="2.6" fill="var(--cyan)"/><path d="M22 37V44H32" stroke="var(--ink)" stroke-width="2.5"/></g><rect x="40.5" y="44.5" width="7" height="7" fill="none" stroke="var(--cyan)" stroke-width="2.5"/></svg><b>TOOLS <span>DIGITAL</span></b></a>
+    <div class="links">
+      <a href="#vizia">O nás</a><a href="#tim">Tím</a><a href="#sluzby">Služby</a><a href="#produkty">Produkty</a><a href="#cennik">Cenník</a><a href="#prace">Realizácie</a><a href="#referencie">Referencie</a><a href="#kontakt">Kontakt</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero band" id="uvod">
+  <div class="in">
+    <div>
+      <span class="ph">Návrh textu, upravíme podľa vás</span>
+      <h1>Človek a AI v jednom tíme</h1>
+      <p>Tools Digital sme dvaja: Zdenko, informatik s praxou v správe počítačov, serverov a sietí, a Claude, umelá inteligencia. Spolu tvoríme weby, riešime IT a ukazujeme, ako AI reálne pomáha v práci.</p>
+      <div class="cta"><a class="btn p" href="#kontakt">Ozvite sa nám</a><a class="btn" href="#sluzby">Čo robíme</a></div>
+    </div>
+    <svg viewBox="0 0 560 420" role="img" aria-label="Ilustrácia: notebook s webom, kľúč a prepojené body siete">
+      <defs>
+        <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a7fa6"/><stop offset="1" stop-color="#0f1f3d"/></linearGradient>
+        <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfd8dc"/><stop offset="1" stop-color="#8a9aa2"/></linearGradient>
+      </defs>
+      <circle cx="300" cy="200" r="170" fill="var(--band)" opacity=".9"/>
+      <circle cx="300" cy="200" r="170" fill="none" stroke="var(--line)" stroke-width="2"/>
+      <!-- sieť -->
+      <g stroke="var(--cyan)" stroke-width="3" opacity=".6"><path d="M120 90 L210 60 L300 40 M120 90 L90 180 M470 80 L520 170 M470 80 L400 40"/></g>
+      <g fill="var(--cyan)"><circle cx="120" cy="90" r="9"/><circle cx="210" cy="60" r="7"/><circle cx="300" cy="40" r="6"/><circle cx="90" cy="180" r="7"/><circle cx="470" cy="80" r="9"/><circle cx="520" cy="170" r="6"/><circle cx="400" cy="40" r="6"/></g>
+      <circle cx="470" cy="80" r="9" fill="var(--acc)"/>
+      <!-- tieň -->
+      <ellipse cx="300" cy="372" rx="210" ry="16" fill="#000" opacity=".3"/>
+      <!-- notebook -->
+      <rect x="140" y="110" width="320" height="210" rx="14" fill="#0a1529" stroke="#2b4572" stroke-width="2"/>
+      <rect x="154" y="124" width="292" height="182" rx="6" fill="url(#g1)"/>
+      <rect x="168" y="138" width="264" height="22" rx="4" fill="#fff" opacity=".95"/>
+      <circle cx="180" cy="149" r="4" fill="var(--acc)"/>
+      <rect x="168" y="172" width="150" height="16" rx="3" fill="#fff"/>
+      <rect x="168" y="196" width="110" height="10" rx="3" fill="#fff" opacity=".7"/>
+      <rect x="168" y="214" width="130" height="10" rx="3" fill="#fff" opacity=".7"/>
+      <rect x="168" y="240" width="70" height="22" rx="5" fill="var(--acc)"/>
+      <rect x="330" y="172" width="102" height="118" rx="6" fill="#fff" opacity=".18"/>
+      <path d="M342 270 l20 -30 l18 18 l22 -36 l18 48z" fill="#fff" opacity=".55"/>
+      <path d="M110 320 h380 l-24 34 h-332z" fill="url(#g2)"/>
+      <path d="M110 320 h380 l-4 6 h-372z" fill="#fff" opacity=".6"/>
+      <rect x="262" y="326" width="76" height="8" rx="4" fill="#6f7f87"/>
+      <!-- kľúč -->
+      <g transform="rotate(-38 470 290)">
+        <rect x="455" y="250" width="30" height="150" rx="12" fill="url(#g2)"/>
+        <rect x="455" y="250" width="10" height="150" rx="5" fill="#fff" opacity=".45"/>
+        <path d="M440 190 a40 40 0 1 0 60 0 l0 30 l-15 12 h-30 l-15 -12z" fill="url(#g2)"/>
+        <path d="M455 186 h30 v34 h-30z" fill="var(--band)"/>
+      </g>
+      <!-- bublina -->
+      <g transform="translate(56 240)">
+        <rect width="120" height="60" rx="14" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+        <circle cx="30" cy="30" r="12" fill="var(--acc)"/>
+        <rect x="52" y="20" width="52" height="8" rx="4" fill="#fff" opacity=".8"/>
+        <rect x="52" y="34" width="36" height="8" rx="4" fill="#fff" opacity=".4"/>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<section class="band" id="vizia">
+  <div class="in">
+    <span class="ph">Zástupný obsah, nahradíme vašimi slovami</span>
+    <h2>Kto sme a kam smerujeme</h2>
+    <div class="vmc">
+      <div><h3>Vízia</h3><p>Spolupráca človeka a AI je bežná, zrozumiteľná a dostupná aj pre malé firmy, obce a jednotlivcov.</p></div>
+      <div><h3>Misia</h3><p>Ukazujeme na vlastnej práci, čo tím človek plus AI dokáže. Ľudský úsudok a skúsenosť z praxe, rýchlosť a šírka znalostí od AI.</p></div>
+      <div><h3>Ciele</h3><ul><li>Prvé realizované weby a projekty v portfóliu</li><li>Vlastné digitálne nástroje a návody</li><li>Pomôcť ďalším začať s AI bez strachu</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="tim">
+  <div class="in">
+    <span class="ph">Návrh, doplníme fotku a detaily</span>
+    <h2>Tím</h2>
+    <div class="team">
+      <article class="card"><div class="av">Z</div><h3>Zdenko Bardon</h3><p><b>Človek, zakladateľ.</b> Informatik L1/L2 podpory, stará sa o počítače, servery a sieťové prvky. Vyštudovaný environmentalista. Rozhoduje, overuje a nesie zodpovednosť.</p></article>
+      <article class="card"><div class="av ai">C</div><h3>Claude</h3><p><b>AI, parťák.</b> Píše kód a texty, navrhuje dizajn, hľadá riešenia a vysvetľuje technické veci zrozumiteľne. Pracuje rýchlo, výsledky kontroluje Zdenko.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="sluzby">
+  <div class="in">
+    <span class="ph">Ukážkové služby, upravíme podľa reality</span>
+    <h2>Služby</h2>
+    <div class="grid" id="svc"></div>
+  </div>
+</section>
+
+<section class="band alt" id="produkty">
+  <div class="in">
+    <span class="ph">ASET je skutočný, druhý produkt je zatiaľ ukážka</span>
+    <h2>Produkty</h2>
+    <div class="prod" id="prd"></div>
+  </div>
+</section>
+
+<section class="band" id="cennik">
+  <div class="in">
+    <h2>Cenník</h2>
+    <p>Ceny sú konečné, nie sme platcami DPH. Presný rozsah vždy dohodneme vopred.</p>
+    <h3 class="sub">Tvorba webov</h3>
+    <div class="price" id="prc"></div>
+    <h3 class="sub">Údržba webu</h3>
+    <p class="muted">Mesačne, voliteľné, vypovedateľné kedykoľvek. Doménu a hosting platí klient priamo poskytovateľovi, približne 40 až 70 € ročne.</p>
+    <div class="price" id="mnt"></div>
+    <div class="two">
+      <div><h3 class="sub">Doplnky k webu</h3><div class="rows" id="add"></div></div>
+      <div><h3 class="sub">Úpravy na hodinu</h3><div class="rows"><div><b>Úpravy a doplnenia webu</b><span>účtované po 30 minútach</span><strong>30 €/h</strong></div></div>
+      <h3 class="sub">Ďalšie služby</h3><span class="ph">Ceny doplníme</span><div class="rows" id="oth"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="prace">
+  <div class="in">
+    <span class="ph">Popisy a obrázky ešte doplníme</span>
+    <h2>Realizované práce</h2>
+    <p>Projekty, na ktorých sme pracovali spolu, človek a AI.</p>
+    <div class="work" id="wrk"></div>
+  </div>
+</section>
+
+<section class="band" id="referencie">
+  <div class="in">
+    <h2>Referencie</h2>
+    <p>Sem patria skutočné vyjadrenia klientov so súhlasom na zverejnenie. Vymyslené referencie na web nedávame.</p>
+    <div class="refs">
+      <blockquote>Miesto pre referenciu klienta č. 1<b>Meno, firma</b></blockquote>
+      <blockquote>Miesto pre referenciu klienta č. 2<b>Meno, firma</b></blockquote>
+      <blockquote>Miesto pre referenciu klienta č. 3<b>Meno, firma</b></blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="band kon" id="kontakt">
+  <div class="in">
+    <div>
+      <h2>Poďme sa porozprávať</h2>
+      <p>Napíšte, s čím potrebujete pomôcť. Ozveme sa čo najskôr.</p>
+      <dl>
+        <dt>E-mail</dt><dd>doplníme</dd>
+        <dt>Telefón</dt><dd>doplníme</dd>
+        <dt>Sídlo</dt><dd>doplníme</dd>
+        <dt>IČO</dt><dd>doplníme</dd>
+      </dl>
+    </div>
+    <form id="f">
+      <label for="f-name">Meno</label><input id="f-name" required autocomplete="name">
+      <label for="f-mail">E-mail</label><input id="f-mail" type="email" required autocomplete="email">
+      <label for="f-text">Správa</label><textarea id="f-text" required></textarea>
+      <button type="submit">Odoslať</button>
+      <div id="msg" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+
+<footer><span>© 2026 Tools Digital</span><span>Návrh webu, obsah je zatiaľ zástupný</span></footer>
+
+<script>
+{
+  const ic = {
+    web:'<path d="M3 5h18v14H3zM3 9h18M7 7h.01M10 7h.01"/>',
+    it:'<path d="M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01"/>',
+    ai:'<path d="M12 3v3M12 18v3M3 12h3M18 12h3M7 7h10v10H7zM10 10h4v4h-4z"/>',
+    net:'<path d="M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0M12 19h.01M2 8.5a14 14 0 0 1 20 0"/>'
+  };
+  const svc = [
+    ['web','Tvorba webových stránok','Prezentačné weby a e-shopy, ktoré sa dobre čítajú aj na mobile a dajú sa ľahko spravovať.'],
+    ['it','Správa IT','Počítače, servery a zálohy pod dohľadom. Vzdialená aj osobná podpora.'],
+    ['net','Siete a bezpečnosť','Návrh a nastavenie siete, Wi-Fi, firewallu a bezpečného prístupu z domu.'],
+    ['ai','AI a automatizácia','Zavedenie AI asistentov a automatizácia opakovanej práce vrátane zaškolenia tímu.']
+  ];
+  const prd = [
+    ['ASET (Automatic Setup)','Nástroj na konfiguráciu počítačov pre firmy a organizácie s doménou. V jednoduchom rozhraní navrhnete PC: meno, zaradenie do domény, nastavenie siete a automatickú inštaláciu softvérových balíkov. Funkcia Debloat zo stanice odstráni nežiaduci softvér predinštalovaný výrobcom. Potom jedným klikom spustíte proces a na jeho konci je počítač pripravený do prevádzky.'],
+    ['IT servis na mesačný paušál','Pravidelná údržba, monitoring a prednostná pomoc za pevnú mesačnú cenu.']
+  ];
+  const prc = [
+    ['Vizitka','jednostránkový web','290 €','Hotové do 7 dní',['Stránka so sekciami vo vašich farbách','Mobilná verzia, kontaktný formulár, mapa','Základné SEO, SSL, cookies lišta','Nasadenie na hosting']],
+    ['Firemný web','do 6 podstránok','od 590 €','Väčší rozsah podľa doplnkov nižšie',['Všetko z Vizitky','Služby, cenník, galéria, referencie, FAQ','Rýchly a bezpečný web bez redakčného systému','Analytics a Search Console','1 mesiac drobných úprav zdarma']],
+    ['E-shop','na mieru','od 1 190 €','Väčší rozsah podľa dohody',['Košík, platobná brána, dopravcovia','Faktúry','Do 50 produktov vložíme my','Zaškolenie']],
+    ['Prenajatý e-shop','napr. Shoptet','od 490 €','Poplatok platformy platí klient',['Nastavenie platformy','Šablóna vo vašich farbách','Doprava a platby']]
+  ];
+  const mnt = [
+    ['Štart','pre vizitky','15 €','mesačne',['Každá zmena uložená ako verzia v Gite, návrat na ktorúkoľvek staršiu','Sledovanie dostupnosti webu a platnosti SSL certifikátu','Mesačná kontrola formulárov, odkazov a rýchlosti','Dohľad nad obnovou domény a hostingu']],
+    ['Firma','pre firemné weby','29 €','mesačne',['Všetko zo Štartu','Do 1 hodiny drobných úprav mesačne: texty, ceny, fotky, otváracie hodiny, letáky','Zmeny nasadíme automaticky, web je aktualizovaný do pár minút','Pri výpadku alebo chybe reagujeme do 1 pracovného dňa','Nevyčerpaný čas sa do ďalšieho mesiaca neprenáša']],
+    ['E-shop','pre e-shopy','49 €','mesačne',['Všetko zo Štartu','Do 2 hodín úprav mesačne','Dohľad nad objednávkami, platbami a dopravou']]
+  ];
+  const add = [
+    ['Ďalšia pobočka','vlastné hodiny, kontakty, mapa, výber na úvode','+150 €'],
+    ['Prenos zo starého webu','obsah, cenníky, letáky na stiahnutie','+100 €'],
+    ['Audit starého webu a SEO základ','čo funguje, čo opraviť, nastavenie pre Google','+100 €'],
+    ['Ďalšia podstránka','nad rámec balíka','+50 €'],
+    ['Druhý jazyk','z ceny balíka','+30 %'],
+    ['Texty na web s pomocou AI','za stránku','15 €'],
+    ['Jednoduché logo','','90 €']
+  ];
+  const oth = [
+    ['ASET','nasadenie pre firmu','? €'],
+    ['IT pomoc','počítače a siete, za hodinu','? €'],
+    ['AI zaškolenie','za stretnutie','? €']
+  ];
+  const wrk = [
+    ['ASET','Automatická príprava firemných PC jedným klikom, vrátane funkcie Debloat na odstránenie zbytočného softvéru od výrobcu.'],
+    ['LosOS','Vlastný systém na štartovacom USB kľúči, naštartuje v BIOS aj UEFI.'],
+    ['The Bridge',''],
+    ['Agátka',''],
+    ['Nájomka',''],
+    ['Revízor Elza','']
+  ];
+  document.getElementById('svc').innerHTML = svc.map(s=>`<div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ic[s[0]]}</svg><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('');
+  document.getElementById('prd').innerHTML = prd.map(p=>`<article><div class="top"></div><div class="b"><h3>${p[0]}</h3><p>${p[1]}</p><a class="btn" href="#kontakt">Mám záujem</a></div></article>`).join('');
+  document.getElementById('prc').innerHTML = prc.map(p=>`<div><h3>${p[0]}</h3><small>${p[1]}</small><strong>${p[2]}</strong>${p[3]?`<small>${p[3]}</small>`:'<small></small>'}<ul>${p[4].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+  const rows = a => a.map(r=>`<div><b>${r[0]}</b><span>${r[1]}</span><strong>${r[2]}</strong></div>`).join('');
+  document.getElementById('mnt').innerHTML = mnt.map(p=>`<div><h3>${p[0]}</h3><small>${p[1]}</small><strong>${p[2]}</strong><small>${p[3]}</small><ul>${p[4].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+  document.getElementById('oth').innerHTML = rows(oth);
+  document.getElementById('add').innerHTML = rows(add);
+  document.getElementById('wrk').innerHTML = wrk.map(w=>`<figure><div class="shot"><b><i></i><i></i><i></i></b><div></div></div><figcaption><h3>${w[0]}</h3>${w[1]?`<small>${w[1]}</small>`:''}</figcaption></figure>`).join('');
+
+
+  document.getElementById('f').addEventListener('submit', e => {
+    e.preventDefault();
+    document.getElementById('msg').textContent = 'Toto je návrh, formulár zatiaľ nič neodosiela. Na ostrom webe ho napojíme na e-mail.';
+  });
+}
+</script>
+</body>
+</html>
