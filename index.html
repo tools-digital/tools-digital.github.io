@@ -28,14 +28,15 @@ a{color:inherit}
 button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 
 /* navigácia */
-nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav{position:sticky;top:0;z-index:5;--x:max(5vw,16px);background:linear-gradient(90deg,#fff 0,#fff calc(var(--x) + 175px),#19c9c0 calc(var(--x) + 330px),#0f1f3d calc(var(--x) + 540px),#05080f 100%);border-bottom:1px solid #05080f}
 nav .in{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:none}
 .logo{display:flex;align-items:center;gap:10px;font-family:var(--hf),sans-serif;font-size:20px;text-decoration:none;flex:none}
-.logo img{height:44px;width:auto;display:block;background:#fff;border-radius:6px}
+.logo img{height:44px;width:auto;display:block}
 .logo b{font-weight:600;letter-spacing:.01em}.logo b span{color:var(--sup)}
 .links{display:flex;gap:4px;overflow-x:auto;margin-left:auto}
-.links a{flex:none;text-decoration:none;padding:10px 10px;font-size:15px;color:var(--soft);border-radius:8px}
-.links a:hover{color:var(--ink);background:var(--band)}
+.links a{flex:none;text-decoration:none;padding:10px 10px;font-size:15px;color:#d3deeb;border-radius:8px}
+.links a:hover{color:#fff;background:rgba(255,255,255,.12)}
+@media(max-width:760px){nav{background:linear-gradient(90deg,#fff 0,#fff 55%,#19c9c0 80%,#0f1f3d 100%)}nav .in{flex-wrap:wrap;row-gap:8px;padding-bottom:0}.links{flex-basis:100%;margin:0 calc(-1 * var(--x));padding:4px var(--x);background:#05080f}}
 
 /* úvod */
 .hero{background:var(--navy);color:#fff;--ink:#fff;--soft:#b9c8dc;--line:#2b4572;--band:#16305a;--card:#1b3766}
