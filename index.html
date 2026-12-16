@@ -220,6 +220,9 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft);display:flex;
     <h3 class="sub">Údržba webu</h3>
     <p class="muted">Mesačne, voliteľné, vypovedateľné kedykoľvek. Doménu a hosting platí klient priamo poskytovateľovi, približne 40 až 70 € ročne.</p>
     <div class="price" id="mnt"></div>
+    <h3 class="sub" id="it-servis">IT servis na paušál</h3>
+    <p class="muted">Pevná mesačná cena za starostlivosť o počítače, siete a zálohy. Minimálne 3 mesiace, potom vypovedateľné kedykoľvek s mesačnou lehotou. Práca nad rámec paušálu 30 €/h, licencie a hardvér platí klient.</p>
+    <div class="price" id="its"></div>
     <div class="two">
       <div><h3 class="sub">Doplnky k webu</h3><div class="rows" id="add"></div></div>
       <div><h3 class="sub">Úpravy na hodinu</h3><div class="rows"><div><b>Úpravy a doplnenia webu</b><span>účtované po 30 minútach</span><strong>30 €/h</strong></div></div>
@@ -289,7 +292,7 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft);display:flex;
   ];
   const prd = [
     ['ASET (Automatic Setup)','Nástroj na konfiguráciu počítačov pre firmy a organizácie s doménou. V jednoduchom rozhraní navrhnete PC: meno, zaradenie do domény, nastavenie siete a automatickú inštaláciu softvérových balíkov. Funkcia Debloat zo stanice odstráni nežiaduci softvér predinštalovaný výrobcom. Potom jedným klikom spustíte proces a na jeho konci je počítač pripravený do prevádzky.'],
-    ['IT servis na mesačný paušál','Pravidelná údržba, monitoring a prednostná pomoc za pevnú mesačnú cenu.']
+    ['IT servis na mesačný paušál','Pravidelná starostlivosť o počítače, siete a zálohy za pevnú mesačnú cenu: monitoring, aktualizácie, kontrola záloh a vzdialená pomoc. Pre domácnosti od 19 € a pre firmy od 79 € mesačne. Podrobnosti nájdete v cenníku.']
   ];
   const prc = [
     ['Vizitka','jednostránkový web','290 €','Hotové do 7 dní',['Stránka so sekciami vo vašich farbách','Mobilná verzia, kontaktný formulár, mapa','Základné SEO, SSL, cookies lišta','Nasadenie na hosting']],
@@ -301,6 +304,11 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft);display:flex;
     ['Štart','pre vizitky','15 €','mesačne',['Každá zmena uložená ako verzia v Gite, návrat na ktorúkoľvek staršiu','Sledovanie dostupnosti webu a platnosti SSL certifikátu','Mesačná kontrola formulárov, odkazov a rýchlosti','Dohľad nad obnovou domény a hostingu']],
     ['Firma','pre firemné weby','29 €','mesačne',['Všetko zo Štartu','Do 1 hodiny drobných úprav mesačne: texty, ceny, fotky, otváracie hodiny, letáky','Zmeny nasadíme automaticky, web je aktualizovaný do pár minút','Pri výpadku alebo chybe reagujeme do 1 pracovného dňa','Nevyčerpaný čas sa do ďalšieho mesiaca neprenáša']],
     ['E-shop','pre e-shopy','49 €','mesačne',['Všetko zo Štartu','Do 2 hodín úprav mesačne','Dohľad nad objednávkami, platbami a dopravou']]
+  ];
+  const its = [
+    ['Domácnosť','do 3 zariadení','19 €','mesačne',['Vzdialená pomoc pri problémoch s počítačom, tlačiarňou či Wi-Fi','Kontrola aktualizácií, antivírusu a záloh','Pomoc s e-mailom, heslami a bezpečnosťou účtov','Do 30 minút práce mesačne','Reakcia do 2 pracovných dní']],
+    ['Firma Štart','do 5 počítačov','79 €','mesačne',['Monitoring počítačov, aktualizácie a antivírus','Kontrola a test záloh','Správa siete, Wi-Fi a tlačiarní','Používateľské účty a nastavenie nových PC','Do 2 hodín práce mesačne vrátane vzdialenej podpory','Reakcia do 1 pracovného dňa']],
+    ['Firma Plus','do 15 počítačov a server','149 €','mesačne',['Všetko z Firmy Štart','Správa servera, domény a prístupových práv','Pravidelná správa o stave IT a odporúčania','Do 4 hodín práce mesačne','Prednostné riešenie výpadkov','Ďalší počítač nad rámec +10 € mesačne']]
   ];
   const add = [
     ['Ďalšia pobočka','vlastné hodiny, kontakty, mapa, výber na úvode','+150 €'],
@@ -332,6 +340,7 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft);display:flex;
   document.getElementById('prc').innerHTML = prc.map(p=>`<div><h3>${p[0]}</h3><small>${p[1]}</small><strong>${p[2]}</strong>${p[3]?`<small>${p[3]}</small>`:'<small></small>'}<ul>${p[4].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
   const rows = a => a.map(r=>`<div><b>${r[0]}</b><span>${r[1]}</span><strong>${r[2]}</strong></div>`).join('');
   document.getElementById('mnt').innerHTML = mnt.map(p=>`<div><h3>${p[0]}</h3><small>${p[1]}</small><strong>${p[2]}</strong><small>${p[3]}</small><ul>${p[4].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+  document.getElementById('its').innerHTML = its.map(p=>`<div><h3>${p[0]}</h3><small>${p[1]}</small><strong>${p[2]}</strong><small>${p[3]}</small><ul>${p[4].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
   document.getElementById('oth').innerHTML = rows(oth);
   document.getElementById('add').innerHTML = rows(add);
   document.getElementById('wrk').innerHTML = wrk.map(w=>`<figure>${w[3]?`<div class="shot"><img src="${w[3]}" alt="Náhľad: ${w[0]}" loading="lazy" width="16" height="9"></div>`:(w[4]?`<div class="shot l"><img src="${w[4]}" alt="Logo: ${w[0]}" loading="lazy"></div>`:`<div class="shot t">${w[0]}</div>`)}<figcaption><h3>${w[0]}</h3>${w[1]?`<small>${w[1]}</small>`:''}${w[2]?` <a href="${w[2]}" target="_blank" rel="noopener">${w[2].replace('https://','')} ↗</a>`:''}</figcaption></figure>`).join('');
