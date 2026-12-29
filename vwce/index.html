@@ -50,14 +50,18 @@ h1,h2,.big{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-hei
 </div></header>
 
 <style>
-main{padding:24px 0 48px}
-.ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:16px}
+main.wrap{padding-top:24px;padding-bottom:48px}
+.ctl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end;margin-bottom:16px}
 .ctl label{font-size:14px;color:var(--mut);display:grid;gap:4px}
 input{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;height:44px;width:100%}
 input:focus-visible,button:focus-visible{outline:3px solid #4caf7d;outline-offset:2px}
-.ctl input{width:150px}
-@media(max-width:600px){.ctl label{flex:1 1 140px}.ctl input{width:100%}.ctl button{flex:1 1 140px;padding:0 8px}}
+.wk{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.wk button{min-width:180px}
+.wk span{color:var(--mut);font-size:15px}
+@media(max-width:600px){.wk button{flex:1;min-width:0;padding:0 8px}.wk span{flex:1 1 100%}}
+@media(max-width:760px){.ctl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 button{font:600 15px Inter,sans-serif;height:44px;padding:0 16px;border-radius:8px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
 button.ghost{background:none;color:var(--ink)}
 table{width:100%;border-collapse:collapse}
 th{text-align:left;font-size:13px;color:var(--mut);font-weight:500;padding:8px;border-bottom:2px solid var(--ink)}
@@ -102,8 +106,11 @@ tr.miss .tag{color:var(--warn)}
 <label>Suma na týždeň (€)<input id="amt" type="number" min="0" step="10" inputmode="decimal"></label>
 <label>Očakávaný výnos (% ročne)<input id="rate" type="number" min="0" max="20" step="0.5" inputmode="decimal"></label>
 <label>Investované pred plánom (€)<input id="pre" type="number" min="0" step="10" inputmode="decimal"></label>
+<div class="wk">
 <button id="add" type="button">+ Pridať týždeň</button>
-<button id="rem" type="button" class="ghost">− Odobrať posledný</button>
+<button id="rem" type="button" class="ghost">− Odobrať týždeň</button>
+<span id="cnt" aria-live="polite"></span>
+</div>
 </div>
 <table>
 <thead><tr><th>Pondelok</th><th class="num">Plán</th><th class="num">Realita</th><th class="num">Rozdiel</th></tr></thead>
@@ -166,6 +173,8 @@ function render(){
   $('sReal').textContent=eur(realSum);
   $('sOf').textContent='investované z plánu '+eur(planSum)+(eSum?' · spolu s predošlými nákupmi '+eur(realSum+eSum):'');
   $('sBar').style.width=Math.min(100,planSum?realSum/planSum*100:0)+'%';
+  const N=ds.length;$('cnt').textContent='V pláne '+(N===1?'je 1 týždeň':N<5?'sú '+N+' týždne':'je '+N+' týždňov')+', posledný '+ds[N-1].toLocaleDateString('sk-SK');
+  $('rem').disabled=N<2;
   $('sWeeks').textContent=done+' / '+ds.length;
   const diff=realToDate-planToDate;
   $('sDiff').textContent=(diff>=0?'+':'')+eur(diff);
