@@ -9,8 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0c0c0c);--ink:light-dark(#0c0c0c,#f2f2f2);--mut:light-dark(#5a5a5a,#a8a8a8);--line:light-dark(#e4e4e4,#2a2a2a);--mint:#b8f5d0;--mintInk:#0c0c0c;--field:light-dark(#b8f5d0,#123524);--fieldInk:light-dark(#0c0c0c,#b8f5d0);--warn:light-dark(#b3261e,#ff8a80)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:light-dark(#fff,#0c0c0c);--ink:light-dark(#0c0c0c,#f2f2f2);--mut:light-dark(#5a5a5a,#a8a8a8);--line:light-dark(#e4e4e4,#2a2a2a);--mint:#b8f5d0;--mintInk:#0c0c0c;--field:light-dark(#b8f5d0,#123524);--fieldInk:light-dark(#0c0c0c,#b8f5d0);--warn:light-dark(#b3261e,#ff8a80)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,.big{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-height:1.05}
@@ -63,17 +62,33 @@ input:focus-visible,button:focus-visible{outline:3px solid #4caf7d;outline-offse
 button{font:600 15px Inter,sans-serif;height:44px;padding:0 16px;border-radius:8px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
 button:disabled{opacity:.4;cursor:default}
 button.ghost{background:none;color:var(--ink)}
-table{width:100%;border-collapse:collapse}
-th{text-align:left;font-size:13px;color:var(--mut);font-weight:500;padding:8px;border-bottom:2px solid var(--ink)}
-td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
-td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
-td.real{width:140px}
-td.real input{text-align:right}
-tr.next td{background:light-dark(#b8f5d055,#123524)}
-tr.miss .d{color:var(--warn)}
+/* tabuľka platieb: najneskorší termín hore, najstarší dole, posúva sa samostatne */
+.pay{position:relative;border:1px solid #1f3352;border-radius:16px;background:#0a1220;overflow:hidden}
+#sc{position:relative;height:min(440px,72vh);overflow-y:auto;padding:0 14px 14px;scrollbar-width:thin;scrollbar-color:#2b4572 transparent}
+#sc:focus-visible{outline:3px solid #19c9c0;outline-offset:-3px}
+#sc table,#sc tbody{display:block}
+#sc thead{display:block;position:sticky;top:0;z-index:2;background:#0a1220;margin:0 -14px;padding:10px 14px 8px}
+#sc tr{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr) 130px minmax(0,.8fr);gap:10px;align-items:center}
+#sc th{text-align:left;font-size:13px;color:#a7b6c9;font-weight:500;padding:0 0 0 14px}
+#sc td{padding:0}
+#sc .num{text-align:right;font-variant-numeric:tabular-nums}
+#sc th.num:last-child{padding-right:14px}
+#sc tbody tr{--c:#19c9c0;min-height:62px;margin-top:8px;padding:8px 14px;border:1px solid color-mix(in srgb,var(--c) 35%,transparent);border-left:4px solid var(--c);border-radius:12px;background:color-mix(in srgb,var(--c) 9%,#0a1220);transition:background .4s,border-color .4s,box-shadow .4s}
+#sc .d{color:var(--c);font-weight:600}
+#sc .tag{color:#a7b6c9;font-weight:400}
 .tag{font-size:12px;color:var(--mut);display:block}
-tr.miss .tag{color:var(--warn)}
-@media(max-width:600px){td.real{width:110px}th,td{padding:6px 4px}}
+#sc td input{text-align:right;background:#060b14;border-color:color-mix(in srgb,var(--c) 45%,transparent)}
+#sc tr.ok{--c:#34d17b}
+#sc tr.miss{--c:#ff8a80}
+#sc tr.now{border-color:var(--c);background:color-mix(in srgb,var(--c) 20%,#0a1220);box-shadow:0 0 16px color-mix(in srgb,var(--c) 45%,transparent)}
+#sc tr.now.todo{--c:#ff9f1c;animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 26px 3px color-mix(in srgb,#ff9f1c 75%,transparent)}}
+#pad{display:grid;place-items:center;text-align:center;color:#8496ad;font-size:14px;overflow:hidden}
+#jump{display:block;width:100%;height:44px;border:0;border-bottom:1px solid #1f3352;border-radius:0;background:#0f1f3d;color:#19c9c0;font-size:14px}
+#jump:focus-visible{outline-offset:-3px}
+#jump[hidden]{display:none}
+#jump.away{color:#ffb54d}
+@media(max-width:600px){#sc{padding:0 10px 14px}#sc thead{margin:0 -10px;padding:10px 10px 8px}#sc tr{grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr) 88px minmax(0,.8fr);gap:6px}#sc tbody tr{padding:8px 10px}#sc th{padding-left:10px;font-size:12px}#sc th.num:last-child{padding-right:10px}#sc td{font-size:15px}#sc td input{padding:10px 8px}}
 </style>
 <style>
 .chart{padding-top:24px;padding-bottom:8px}
@@ -112,10 +127,16 @@ tr.miss .tag{color:var(--warn)}
 <span id="cnt" aria-live="polite"></span>
 </div>
 </div>
-<table>
-<thead><tr><th>Pondelok</th><th class="num">Plán</th><th class="num">Realita</th><th class="num">Rozdiel</th></tr></thead>
-<tbody id="rows"></tbody>
+<div class="pay">
+<button id="jump" type="button"></button>
+<div id="sc" tabindex="0" role="region" aria-label="Tabuľka platieb, posuvná">
+<table role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader">Pondelok</th><th role="columnheader" class="num">Plán</th><th role="columnheader" class="num">Realita</th><th role="columnheader" class="num">Rozdiel</th></tr></thead>
+<tbody id="rows" role="rowgroup"></tbody>
 </table>
+<div id="pad"></div>
+</div>
+</div>
 <p class="tag" style="margin-top:14px">Predpokladaná hodnota je odhad pri zvolenom priemernom ročnom výnose, nie záruka. Nezohľadňuje poplatky, dane ani infláciu. Hodnota investície môže klesnúť a môžete prísť aj o časť vložených peňazí. Skutočný stav vidíte u svojho brokera.</p>
 <p class="tag">Pomôcka slúži na osobnú evidenciu, nie je investičným poradenstvom ani odporúčaním kúpiť konkrétny fond. Tools Digital nie je prepojené so správcom fondu.</p>
 </main>
@@ -137,21 +158,24 @@ const nextMonday=()=>{const t=today();return monday(new Date(t.getFullYear(),t.g
 
 function render(){
   const ds=dates(),t=today(),tb=$('rows');
-  let planSum=0,realSum=0,done=0,planToDate=0,realToDate=0,nextMarked=false;
+  let planSum=0,realSum=0,done=0,planToDate=0,realToDate=0;
+  // aktuálny riadok: tento týždeň, pred začiatkom plánu prvý termín, po konci plánu žiadny
+  const wk=monday(t),ci=t<START?0:ds.findIndex(d=>+d===+wk);
   const r=cfg.vynos/100;
   const contrib=[];
   // keep rows in place; rebuild only when count changes
   if(tb.children.length!==ds.length||tb.dataset.s!==key(START)){
     tb.dataset.s=key(START);
     tb.innerHTML='';
-    ds.forEach(d=>{const k=key(d),tr=document.createElement('tr');tr.dataset.k=k;
+    ds.forEach(d=>{const k=key(d),tr=document.createElement('tr');tr.dataset.k=k;tr.setAttribute('role','row');
       tr.innerHTML='<td class="d"></td><td class="num p"></td><td class="real"><input type="number" min="0" step="1" inputmode="decimal" ></td><td class="num df"></td>';
       const inp=tr.querySelector('input');inp.id='r-'+k;inp.setAttribute('aria-label','Realita '+d.toLocaleDateString('sk-SK'));
       inp.addEventListener('change',()=>saveReal(k,inp.value));
-      tb.appendChild(tr);});
+      tr.querySelectorAll('td').forEach(c=>c.setAttribute('role','cell'));
+      tb.prepend(tr);});
   }
   ds.forEach((d,i)=>{
-    const k=key(d),tr=tb.children[i],inp=tr.querySelector('input');
+    const k=key(d),tr=tb.children[ds.length-1-i],inp=tr.querySelector('input');
     const rv=real[k],has=typeof rv==='number';
     planSum+=cfg.suma; if(has){realSum+=rv;done++}
     if(d<=t){planToDate+=cfg.suma; if(has)realToDate+=rv}
@@ -159,15 +183,16 @@ function render(){
     tr.querySelector('.d').innerHTML='';
     const dt=document.createElement('span');dt.textContent=d.toLocaleDateString('sk-SK',{day:'numeric',month:'numeric',year:'numeric'});
     const tg=document.createElement('span');tg.className='tag';
-    const miss=d<t&&!has,isNext=!nextMarked&&d>=t&&!has;
-    if(isNext)nextMarked=true;
-    tg.textContent=miss?'chýba zápis':isNext?'najbližší nákup':has?'hotovo':'';
+    const now=i===ci,miss=!now&&d<t&&!has;
+    tg.textContent=now?(has?'zapísané':d>t?'najbližší nákup':'aktuálny týždeň'):miss?'chýba zápis':has?'hotovo':'čaká';
     tr.querySelector('.d').append(dt,tg);
-    tr.className=miss?'miss':isNext?'next':'';
+    tr.className=(now?'now ':'')+(has?'ok':miss?'miss':now?'todo':'wait');
+    if(now)tr.setAttribute('aria-current','date');else tr.removeAttribute('aria-current');
     tr.querySelector('.p').textContent=eur(cfg.suma);
     if(document.activeElement!==inp)inp.value=has?String(rv):'';
     tr.querySelector('.df').textContent=has?((rv-cfg.suma>=0?'+':'')+eur(rv-cfg.suma)):'';
   });
+  curRow=ci<0?tb.children[0]:tb.children[ds.length-1-ci];ahead=ci<0?0:ds.length-1-ci;layout();
   const eSum=cfg.pred;
   if(eSum)contrib.unshift({d:START,v:eSum});
   $('sReal').textContent=eur(realSum);
@@ -191,6 +216,29 @@ function render(){
   if(document.activeElement!==$('pre'))$('pre').value=cfg.pred;
   if(document.activeElement!==$('start'))$('start').value=key(START);
 }
+
+// posúvanie tabuľky: navrchu je aktuálny týždeň, nad ním budúce termíny
+const sc=$('sc');let curRow=null,ahead=0,follow=true,day=key(today());
+const target=()=>Math.max(0,Math.round(curRow.getBoundingClientRect().top-sc.getBoundingClientRect().top-sc.clientTop+sc.scrollTop-sc.querySelector('thead').offsetHeight-8));
+function layout(){
+  const p=$('pad');p.style.height='0';p.textContent='';
+  const need=target()+sc.clientHeight-sc.scrollHeight;
+  if(need>0){p.style.height=need+'px';if(need>50)p.textContent='Sem sa budú posúvať zrealizované platby.'}
+  if(follow)sc.scrollTop=target();
+  label();
+}
+function label(){
+  const b=$('jump'),away=Math.abs(sc.scrollTop-target())>30;
+  b.hidden=!away&&!ahead;b.className=away?'away':'';
+  b.textContent=away?(sc.querySelector('.now')?'Späť na aktuálny týždeň':'Späť na posledný termín'):'↓ Potiahnite nadol: nasledujúce termíny ('+ahead+')';
+}
+const glide=y=>sc.scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+sc.addEventListener('scroll',()=>{follow=Math.abs(sc.scrollTop-target())<=30;label()},{passive:true});
+$('jump').addEventListener('click',()=>glide($('jump').className?target():Math.max(0,sc.scrollTop-sc.clientHeight*.7)));
+new ResizeObserver(()=>layout()).observe(sc);
+// nový deň alebo týždeň: prepočítať a posunúť na aktuálny riadok
+function tick(){const k=key(today());if(k!==day){day=k;if(!$('rows').contains(document.activeElement))follow=true;render()}}
+setInterval(tick,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
 
 let lastC=[],lastEnd=null,HZ=5;
 try{const h=Number(localStorage.getItem('vwce-hz'));if(h>=1&&h<=20)HZ=h}catch(e){}
@@ -260,10 +308,10 @@ function saveReal(k,val){
 }
 const bind=(id,k,max)=>$(id).addEventListener('change',e=>{const v=Number(e.target.value);if(isFinite(v)&&v>=0&&v<=max)cfg[k]=v;save()});
 bind('amt','suma',1e9);bind('rate','vynos',20);bind('pre','pred',1e9);
-$('start').addEventListener('change',e=>{const d=parse(e.target.value);if(d){START=d;save()}});
+$('start').addEventListener('change',e=>{const d=parse(e.target.value);if(d){START=d;follow=true;save()}});
 $('start').addEventListener('blur',()=>render());
-$('add').addEventListener('click',()=>{cfg.tyzdne++;save()});
-$('rem').addEventListener('click',()=>{if(cfg.tyzdne>1){cfg.tyzdne--;save()}});
+$('add').addEventListener('click',()=>{follow=false;cfg.tyzdne++;save();glide(0)});
+$('rem').addEventListener('click',()=>{if(cfg.tyzdne>1){follow=false;cfg.tyzdne--;save();glide(0)}});
 
 lsGet();render();
 }
