@@ -151,10 +151,9 @@ const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+Stri
 const dates=()=>Array.from({length:cfg.tyzdne},(_,i)=>new Date(START.getFullYear(),START.getMonth(),START.getDate()+7*i));
 const today=()=>{const t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())};
 
-// pondelok daného týždňa; bez uloženého začiatku najbližší pondelok od dneška
+// pondelok daného týždňa; bez uloženého začiatku pondelok tohto týždňa
 const monday=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate()-(d.getDay()+6)%7);
 const parse=v=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(v||'');return m&&+m[1]>=2000&&+m[1]<=2100?monday(new Date(+m[1],m[2]-1,+m[3])):null};
-const nextMonday=()=>{const t=today();return monday(new Date(t.getFullYear(),t.getMonth(),t.getDate()+6))};
 
 function render(){
   const ds=dates(),t=today(),tb=$('rows');
@@ -292,13 +291,15 @@ function lsGet(){
     const num=(k,min,max)=>{if(typeof c[k]==='number'&&c[k]>=min&&c[k]<=max)cfg[k]=c[k]};
     num('tyzdne',1,2000);num('suma',0,1e9);num('vynos',0,20);num('pred',0,1e9);cfg.tyzdne=Math.round(cfg.tyzdne);
     START=parse(c.start);
+    // plány uložené prvou verziou začínali automaticky až 4. 1. 2027: raz doplniť týždeň 28. 12. 2026, zápisy ostávajú
+    if(!s.v&&START&&key(START)==='2027-01-04'){START=parse('2026-12-28');cfg.tyzdne++}
     for(const k in s.real||{})if(typeof s.real[k]==='number')real[k]=s.real[k];
   }catch(e){}
-  START=START||nextMonday();
+  START=START||monday(today());
 }
 function save(){
   render();
-  try{localStorage.setItem('vwce-plan',JSON.stringify({cfg:{...cfg,start:key(START)},real}))}
+  try{localStorage.setItem('vwce-plan',JSON.stringify({v:2,cfg:{...cfg,start:key(START)},real}))}
   catch(e){$('note').textContent='Uloženie zlyhalo, prehliadač nepovoľuje ukladanie údajov.'}
 }
 function saveReal(k,val){
