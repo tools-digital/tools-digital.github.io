@@ -25,7 +25,10 @@ h1,h2,.big{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-hei
 .back{display:inline-block;color:inherit;font-weight:600;font-size:15px;padding:8px 0;margin-bottom:10px}
 .big{font-size:clamp(44px,11vw,84px);margin:18px 0 6px}
 .bar{height:12px;border-radius:6px;background:light-dark(#0c0c0c22,#b8f5d033);overflow:hidden}
-.bar i{display:block;height:100%;background:var(--fieldInk);width:0}
+.bar{display:flex}
+.bar i{display:block;height:100%;background:var(--fieldInk);width:0;transition:width .4s}
+.bar #sOver{background:#ff9f1c}
+.over{color:#ff9f1c;font-weight:600;font-size:15px;margin-top:8px!important;opacity:1!important}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:20px}
 .stats div{border-top:2px solid var(--fieldInk);padding-top:8px}
 .stats b{display:block;font:700 24px/1.1 "Space Grotesk",sans-serif}
@@ -38,7 +41,8 @@ h1,h2,.big{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-hei
 <p id="intro">Každý pondelok pravidelná suma do ETF VWCE. Do stĺpca Realita zapíšte, koľko ste naozaj investovali.</p>
 <div class="big" id="sReal">0 €</div>
 <p id="sOf">investované z plánu 0 €</p>
-<div class="bar" aria-hidden="true"><i id="sBar"></i></div>
+<div class="bar" aria-hidden="true"><i id="sBar"></i><i id="sOver"></i></div>
+<p class="over" id="sOverT" hidden></p>
 <div class="stats">
 <div><b id="sWeeks">0 / 0</b><span>splnené týždne</span></div>
 <div><b id="sDiff">0 €</b><span>oproti plánu k dnešku</span></div>
@@ -157,7 +161,7 @@ const parse=v=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(v||'');return m&&+m[1]>=2
 
 function render(){
   const ds=dates(),t=today(),tb=$('rows');
-  let planSum=0,realSum=0,done=0,planToDate=0,realToDate=0;
+  let planSum=0,realSum=0,done=0,planToDate=0,realToDate=0,due=0;
   // aktuálny riadok: tento týždeň, pred začiatkom plánu prvý termín, po konci plánu žiadny
   const wk=monday(t),ci=t<START?0:ds.findIndex(d=>+d===+wk);
   const r=cfg.vynos/100;
@@ -178,6 +182,7 @@ function render(){
     const rv=real[k],has=typeof rv==='number';
     planSum+=cfg.suma; if(has){realSum+=rv;done++}
     if(d<=t){planToDate+=cfg.suma; if(has)realToDate+=rv}
+    if(d<=t||has)due+=cfg.suma;
     contrib.push({d,v:has?rv:(d<t?0:cfg.suma)});
     tr.querySelector('.d').innerHTML='';
     const dt=document.createElement('span');dt.textContent=d.toLocaleDateString('sk-SK',{day:'numeric',month:'numeric',year:'numeric'});
@@ -196,7 +201,10 @@ function render(){
   if(eSum)contrib.unshift({d:START,v:eSum});
   $('sReal').textContent=eur(realSum);
   $('sOf').textContent='investované z plánu '+eur(planSum)+(eSum?' · spolu s predošlými nákupmi '+eur(realSum+eSum):'');
-  $('sBar').style.width=Math.min(100,planSum?realSum/planSum*100:0)+'%';
+  // pruh: celok = plán + suma nad plán; oranžová časť tak skracuje zelenú
+  const over=Math.max(0,realSum-due),whole=planSum+over,pc=v=>(whole?Math.max(0,v)/whole*100:0)+'%';
+  $('sBar').style.width=pc(realSum-over);$('sOver').style.width=pc(over);
+  $('sOverT').hidden=over<.5;$('sOverT').textContent='z toho nad plán '+eur(over);
   const N=ds.length;$('cnt').textContent='V pláne '+(N===1?'je 1 týždeň':N<5?'sú '+N+' týždne':'je '+N+' týždňov')+', posledný '+ds[N-1].toLocaleDateString('sk-SK');
   $('rem').disabled=N<2;
   $('sWeeks').textContent=done+' / '+ds.length;
